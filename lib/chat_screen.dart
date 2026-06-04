@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'activity_service.dart';
 
-const String _apiKey = 'AIzaSyDDaYLeYxv50L__6Qc151tU2h_1oYyIqDk';
+const String _apiKey = 'YOUR_GEMINI_API_KEY';
 const String _model = 'gemini-2.5-flash';
 
 class ChatScreen extends StatefulWidget {
@@ -110,10 +110,15 @@ class _ChatScreenState extends State<ChatScreen> {
             'maxOutputTokens': 8192,
           }
         }),
-      );
+      )
+          .timeout(const Duration(seconds: 30));
 
       if (res.statusCode != 200) {
-        throw Exception('API error: ${res.statusCode}');
+        print('Gemini API Error: ${res.statusCode}');
+        print('Response Body: ${res.body}');
+        throw Exception(
+          'API Error ${res.statusCode}: ${res.body}',
+        );
       }
 
       final data = jsonDecode(res.body);
@@ -132,7 +137,7 @@ class _ChatScreenState extends State<ChatScreen> {
         'parts': [{'text': reply}]
       });
 
-      // ✅ FIXED: Only track chat count per message, NOT study hours
+      //  Only track chat count per message
       final subtitle =
       text.length > 40 ? '${text.substring(0, 40)}...' : text;
       await ActivityService.addActivity('Used AI Chat',
@@ -143,18 +148,20 @@ class _ChatScreenState extends State<ChatScreen> {
       text.length > 30 ? '${text.substring(0, 30)}...' : text;
       await _saveChat(chatTitle);
     } catch (e) {
+      print('Gemini Error: $e');
+
       if (mounted) {
         setState(() {
           _messages.add({
             'role': 'error',
-            'text': 'Failed to get response. Please check your connection.'
+            'text': 'Gemini Error:\n$e'
           });
           _isLoading = false;
         });
       }
     }
 
-    // ✅ FIXED: Scroll after setState has rebuilt
+    //  Scroll after setState has rebuilt
     _scrollToBottom();
   }
 
@@ -166,7 +173,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _scrollToBottom() {
-    // ✅ FIXED: Double post-frame callback ensures layout is fully complete
+    //  Double post-frame callback ensures layout is fully complete
     WidgetsBinding.instance.addPostFrameCallback((_) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scrollController.hasClients) {

@@ -10,7 +10,7 @@ import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 import 'activity_service.dart';
 
-const String _pdfApiKey = 'AIzaSyDDaYLeYxv50L__6Qc151tU2h_1oYyIqDk';
+const String _pdfApiKey = 'YOUR_GEMINI_API_KEY';
 const String _pdfModel = 'gemini-2.5-flash';
 
 class PdfSummaryScreen extends StatefulWidget {

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'activity_service.dart';
 
-const String _apiKey = 'AIzaSyDDaYLeYxv50L__6Qc151tU2h_1oYyIqDk';
+const String _apiKey = 'YOUR_GEMINI_API_KEY';
 const String _model = 'gemini-2.5-flash';
 
 class QuizScreen extends StatefulWidget {
